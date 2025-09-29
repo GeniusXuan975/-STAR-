@@ -1,0 +1,196 @@
+求平均数：
+#include <stdio.h>
+int main(){
+	int sum=0;
+	int count = 0;
+	int number;
+	do{
+	scanf("%d",&number);
+	if(number==0){
+		break;
+	}
+		sum+=number;
+		count++;
+	}while(1);
+	
+	double a =1.0*sum/count;
+	printf("%f",a);
+	return 0;
+	
+}
+整数求逆运算：
+#include <stdio.h>
+int main(){
+   int num;
+   scanf("%d",&num);
+   int ret=0;
+   int a=0;
+   do{
+    a=num%10;
+     ret=ret*10+a;
+     num/=10;
+     printf("%d,%d\n",num,ret);
+   }while(num!=0);
+	printf("%d",ret);
+	return 0;
+}
+
+阶乘。1.
+#include <stdio.h>
+int main(){
+    int num;
+    int ret=1;
+    int a=0;
+    scanf("%d",&num);
+    do{
+    ret=ret*num;
+    num--;
+    }while(num!=0);
+    printf("%d",ret);
+	return 0;
+}
+
+阶乘。2.
+#include <stdio.h>
+int main(){
+   int n;
+   int ret=1;
+   scanf("%d",&n);
+   for(int i=1;i<=n;i++) {
+   	ret*=i;
+   }
+   printf("%d",ret);
+	return 0;
+}
+
+找素数：
+#include <stdio.h>
+int main(){
+    int n;
+    scanf("%d",&n);
+    int fact;
+    for(int i=2;i<n;i++){
+    	if(n%i==0){
+    		fact=1; 
+    		break;
+		}
+		else if(n%i!=0){
+			fact=0;
+		}
+	}
+	if(fact==1){
+		
+	
+    printf("不是素数");
+}
+   else if(fact==0){
+   printf("是素数");
+   }   
+	return 0;
+}
+
+
+星期几：
+#include <stdio.h>
+
+int main() {
+    int day;
+
+    printf("请输入一个数字 (1-7): ");
+    scanf("%d", &day);
+
+    switch (day) {
+        case 1:
+            printf("星期一\n");
+            break;
+        case 2:
+            printf("星期二\n");
+            break;
+        case 3:
+            printf("星期三\n");
+            break;
+        case 4:
+            printf("星期四\n");
+            break;
+        case 5:
+            printf("星期五\n");
+            break;
+        case 6:
+            printf("星期六\n");
+            break;
+        case 7:
+            printf("星期日\n");
+            break;
+        default:
+            printf("输入错误！请输入1-7之间的数字。\n");
+    }
+
+    return 0;
+}
+
+猜数字游戏：
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(){
+	srand(time(0));
+	int number = rand();
+    number=number%1000+1;
+    int a =0;
+    int count=0;
+    printf("我已经想好了一个1000以内的数字。你来猜一猜。\n");
+	do{scanf("%d",&a);
+	count++;
+	if(count==5){
+		printf("是有点难度（buhsi\n"
+		);
+		if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	; 
+	}
+	else if(count==10){
+		printf("加油啊，就要成功了！\n");
+		if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	}
+    else if(count>=20){
+    	printf("兄弟，动动脑筋，我也很累的啊\n");
+    	if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	
+	}
+	else {
+	
+	if(a>1000){
+	printf("你不会算数吗？都说是一千以内\n");
+	}
+	else if(a<0){
+	printf("啊喂，没有负数的\n");
+	}
+	else if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	
+
+	}
+	}while(a!=number);
+	
+	 
+	printf("你真厉害！！这个数字就是%d，你居然只用了%d次，真是太强了。",number,count);
+	
+	
+    return 0;
+}
+
