@@ -1,0 +1,320 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    srand(time(0));
+    int number = rand() % 1000 + 1;
+    int a = 0;
+    int count = 0;
+    
+    printf("我已经想好了一个1000以内的数字。你来猜一猜。\n");
+    
+    do {
+        scanf("%d", &a);
+        count++;
+        
+        if (a > 1000) {
+            printf("你不会算数吗？都说是一千以内\n");
+        } else if (a < 1) {
+            printf("啊喂，没有小于1的数字\n");
+        } else if (a > number) {
+            printf("兄弟，你猜大了。\n");
+        } else if (a < number) {
+            printf("猜小了（bushi\n");
+        }
+        
+        // 特殊提示
+        if (count == 5) {
+            printf("是有点难度（buhsi\n");
+        } else if (count == 10) {
+            printf("加油啊，就要成功了！\n");
+        } else if (count >= 20) {
+            printf("兄弟，动动脑筋，我也很累的啊\n");
+        }
+    } while (a != number);
+    
+    printf("你真厉害！！这个数字就是%d，你居然只用了%d次，真是太强了。", number, count);
+    
+    return 0;
+}
+主要改进：
+
+将输入验证（数字是否在有效范围内）放在条件判断的最前面，这样能确保所有输入都先经过有效性检查
+
+将特殊提示（第5次、第10次等）与大小判断分离，避免重复代码
+
+修改了负数检查为检查小于1的数字，因为题目要求是1-1000的数字
+
+调整了代码格式，使其更加清晰易读
+
+这个版本保持了原代码的所有功能，但结构更加清晰，避免了重复的条件判断。
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(){
+	srand(time(0));
+	int number = rand();
+    number=number%1000+1;
+    int a =0;
+    int count=0;
+    printf("我已经想好了一个1000以内的数字。你来猜一猜。\n");
+	do{scanf("%d",&a);
+	count++;
+	if(count==5){
+		printf("是有点难度（buhsi\n"
+		);
+		if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	; 
+	}
+	else if(count==10){
+		printf("加油啊，就要成功了！\n");
+		if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	}
+    else if(count>=20){
+    	printf("兄弟，动动脑筋，我也很累的啊\n");
+    	if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	
+	}
+	else {
+	
+	if(a>1000){
+	printf("你不会算数吗？都说是一千以内\n");
+	}
+	else if(a<0){
+	printf("啊喂，没有负数的\n");
+	}
+	else if(a>number){
+		printf("兄弟，你猜大了。\n");
+	}	
+    else if(a<number){
+    	printf("猜小了（bushi\n");
+	}	
+
+	}
+	}while(a!=number);
+	
+	 
+	printf("你真厉害！！这个数字就是%d，你居然只用了%d次，真是太强了。",number,count);
+	
+	
+    return 0;
+}
+
+帮我把这个变成网址，点进去可以玩，手机上也可以。直接发给我这个网站
+猜数字游戏网页版
+我将为您创建一个可以直接在浏览器中玩的猜数字游戏网页，手机和电脑都可以使用。
+
+html
+下载
+复制
+预览
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜数字游戏</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        .description {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .input-area {
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 70%;
+            padding: 12px 15px;
+            border: 2px solid #6e8efb;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        button {
+            background-color: #6e8efb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #5a7df9;
+        }
+        
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            min-height: 80px;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .attempts {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        @media (max-width: 600px) {
+            input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>猜数字游戏</h1>
+        <p class="description">我已经想好了一个1到1000之间的数字，你来猜一猜吧！</p>
+        
+        <div class="input-area">
+            <input type="number" id="guessInput" placeholder="输入你的猜测" min="1" max="1000">
+            <button id="guessButton">猜!</button>
+        </div>
+        
+        <div class="message" id="message">开始游戏吧！输入你的第一个猜测。</div>
+        <div class="attempts" id="attempts">尝试次数: 0</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成随机数
+            const randomNumber = Math.floor(Math.random() * 1000) + 1;
+            let attempts = 0;
+            
+            const guessInput = document.getElementById('guessInput');
+            const guessButton = document.getElementById('guessButton');
+            const messageElement = document.getElementById('message');
+            const attemptsElement = document.getElementById('attempts');
+            
+            console.log("正确答案: " + randomNumber); // 用于测试
+            
+            guessButton.addEventListener('click', checkGuess);
+            guessInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkGuess();
+                }
+            });
+            
+            function checkGuess() {
+                const userGuess = parseInt(guessInput.value);
+                
+                if (isNaN(userGuess)) {
+                    messageElement.innerHTML = "请输入有效的数字！";
+                    return;
+                }
+                
+                attempts++;
+                attemptsElement.textContent = `尝试次数: ${attempts}`;
+                
+                if (userGuess < 1 || userGuess > 1000) {
+                    messageElement.innerHTML = "请输入1到1000之间的数字！";
+                    return;
+                }
+                
+                let message = "";
+                
+                // 特殊提示
+                if (attempts === 5) {
+                    message += "是有点难度（buhsi）<br>";
+                } else if (attempts === 10) {
+                    message += "加油啊，就要成功了！<br>";
+                } else if (attempts >= 20) {
+                    message += "兄弟，动动脑筋，我也很累的啊<br>";
+                }
+                
+                // 猜测反馈
+                if (userGuess === randomNumber) {
+                    messageElement.className = "message success";
+                    messageElement.innerHTML = `你真厉害！！这个数字就是${randomNumber}，你居然只用了${attempts}次，真是太强了。`;
+                    guessInput.disabled = true;
+                    guessButton.disabled = true;
+                    return;
+                } else if (userGuess > randomNumber) {
+                    message += "兄弟，你猜大了。";
+                } else {
+                    message += "猜小了（bushi）";
+                }
+                
+                messageElement.innerHTML = message;
+                guessInput.value = "";
+                guessInput.focus();
+            }
+        });
+    </script>
+</body>
+</html>
